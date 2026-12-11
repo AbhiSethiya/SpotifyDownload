@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpotDL</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <img src="icons/icon48.png" alt="SpotDL" class="header-icon">
+      <h1 class="header-title">SpotDL</h1>
+    </div>
+    <div class="server-status" id="serverStatus">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-text" id="statusText">Checking...</span>
+    </div>
+  </header>
+
+  <!-- URL Input Section -->
+  <section class="input-section">
+    <div class="input-wrapper">
+      <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+      </svg>
+      <input
+        type="text"
+        id="urlInput"
+        placeholder="Paste Spotify URL here..."
+        spellcheck="false"
+      >
+    </div>
+    <button id="downloadBtn" class="download-btn" disabled>
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download
+    </button>
+  </section>
+
+  <!-- Current Page Detection -->
+  <section class="page-detect" id="pageDetect" style="display: none;">
+    <div class="page-info">
+      <svg class="page-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+      </svg>
+      <span id="pageType" class="page-type">Playlist detected</span>
+    </div>
+    <button id="downloadPageBtn" class="download-page-btn">
+      <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download This
+    </button>
+  </section>
+
+  <!-- Active Downloads -->
+  <section class="downloads-section">
+    <h2 class="section-title" id="downloadsTitle" style="display: none;">
+      <svg viewBox="0 0 24 24" fill="currentColor" class="section-icon">
+        <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+      </svg>
+      Downloads
+    </h2>
+    <div id="downloadsList" class="downloads-list"></div>
+  </section>
+
+  <!-- Empty State -->
+  <section class="empty-state" id="emptyState">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <p class="empty-text">Paste a Spotify URL above or navigate to a track, playlist, or album to download.</p>
+  </section>
+
+  <!-- Settings Toggle -->
+  <footer class="footer">
+    <button class="settings-toggle" id="settingsToggle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="settings-icon">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+      Settings
+    </button>
+  </footer>
+
+  <!-- Settings Panel -->
+  <div class="settings-panel" id="settingsPanel" style="display: none;">
+    <div class="settings-header">
+      <h3>Settings</h3>
+      <button class="close-settings" id="closeSettings">&times;</button>
+    </div>
+    <div class="setting-group">
+      <label class="setting-label">Download folder</label>
+      <input
+        type="text"
+        id="outputDir"
+        class="setting-input"
+        placeholder="C:\Users\You\Music\SpotDL"
+      >
+      <p class="setting-hint">Songs are organized into subfolders by playlist/album name.</p>
+    </div>
+    <button class="save-settings-btn" id="saveSettings">Save Settings</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

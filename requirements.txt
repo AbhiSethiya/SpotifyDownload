@@ -1,0 +1,4 @@
+spotdl
+fastapi
+uvicorn
+pydantic
