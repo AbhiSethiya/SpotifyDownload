@@ -36,6 +36,11 @@ pip install -r requirements.txt
 
 The server runs on `http://localhost:8765`.
 
+### Auto-Start on Boot (Windows)
+1. Press `Win + R`, type `shell:startup`, and press **Enter**.
+2. Right-click `run_silent.vbs` → **Copy**.
+3. In the Startup folder, right-click → **Paste shortcut** (make sure to paste a shortcut, not the file itself).
+
 ### 2. Download from Spotify
 1. Open [open.spotify.com](https://open.spotify.com) in Chrome.
 2. Navigate to any song, album, or playlist.
